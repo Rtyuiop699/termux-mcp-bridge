@@ -5,7 +5,14 @@ pkill -9 -f cloudflared
 sleep 1
 export MCP_TOKEN=super28
 source .venv/bin/activate
-LD_PRELOAD="$PREFIX/lib/libpython3.14.so" python server.py > server.log 2>&1 &
+PYTHON_VERSION=$(python -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")')
+PYTHON_LIBRARY="$PREFIX/lib/libpython${PYTHON_VERSION}.so"
+
+if [ -f "$PYTHON_LIBRARY" ]; then
+    LD_PRELOAD="$PYTHON_LIBRARY" python server.py > server.log 2>&1 &
+else
+    python server.py > server.log 2>&1 &
+fi
 cloudflared tunnel --url http://127.0.0.1:8765 > cloudflared.log 2>&1 &
 echo انتظار الرابط...
 URL=""

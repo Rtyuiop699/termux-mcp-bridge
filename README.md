@@ -19,17 +19,26 @@ The bridge provides eight tools:
 
 - Android device
 - Termux
-- Python 3
-- Git
-- Cloudflared
 - MCP-compatible AI client
 
-## Installation
+Python, Git and Cloudflared are installed automatically by the installer.
+
+## Quick Install
+
+Run this single command in Termux:
+
+    pkg install -y curl && curl -fsSL https://raw.githubusercontent.com/Rtyuiop699/termux-mcp-bridge/main/install.sh | bash
+
+The installer updates Termux, installs the required packages, clones the project, creates the virtual environment and installs the dependencies.
+
+If the project is already installed, running the same command updates it (it refuses to update when you have local changes).
+
+## Manual Installation
 
 Update Termux:
 
     pkg update && pkg upgrade
-    pkg install python git
+    pkg install python git cloudflared
 
 Clone the repository:
 
@@ -47,8 +56,6 @@ Create the virtual environment:
 Install dependencies:
 
     pip install -r requirements.txt
-
-Install Cloudflared separately and make sure its command is available.
 
 ## Running
 
